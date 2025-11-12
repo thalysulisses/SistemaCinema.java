@@ -1,0 +1,58 @@
+import java.util.Scanner;
+
+public class SistemaCinema {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        String[] filmes = {"Caramelo", "Frankenstein", "Shrek"};
+
+        String[] sessoes = {"10:00", "15:30", "18:00"};
+
+        int opcao = 1;
+
+        System.out.println("Bem-vindo ao Cinema Cesmac!");
+
+        while (opcao != 0) {
+
+            System.out.println("\nFilmes disponíveis:");
+            for (int i = 0; i < filmes.length; i++) {
+                System.out.println((i + 1) + " - " + filmes[i]);
+            }
+
+            System.out.print("\nDigite o número do filme desejado (ou 0 para sair): ");
+            int escolhaFilme = input.nextInt();
+
+            if (escolhaFilme == 0) {
+                System.out.println("\nObrigado por usar o Cinema Cesmac!");
+                break;
+            }
+
+            System.out.println("\nEscolha a sessão");
+            for (int i = 0; i <sessoes.length; i++) {
+                System.out.println((i + 1) + " - " + sessoes[i]);
+            }
+
+            int escolhaSessao = input.nextInt();
+
+            System.out.print("\nQuantos ingressos inteiros (R$32)? ");
+            int inteiros = input.nextInt();
+
+            System.out.print("Quantos ingressos meia (R$16)? ");
+            int meias = input.nextInt();
+
+            double total = (inteiros * 32) + (meias * 16);
+
+            System.out.println("\n--- RESUMO DO PEDIDO ---");
+            System.out.println("Filme: " + filmes[escolhaFilme - 1]);
+            System.out.println("Sessão escolhida: " + sessoes[escolhaSessao - 1]);
+            System.out.println("Ingressos inteiros: " + inteiros);
+            System.out.println("Ingressos meia: " + meias);
+            System.out.println("Total a pagar: R$ " + total);
+
+            System.out.print("\nDeseja comprar outro ingresso? (1 - Sim / 0 - Não): ");
+            opcao = input.nextInt();
+        }
+
+        input.close();
+    }
+}
